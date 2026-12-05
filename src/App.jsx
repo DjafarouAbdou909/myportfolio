@@ -1,27 +1,52 @@
 import { useEffect, useState } from 'react';
 import { i18n } from './data/i18n.js';
-import GridCanvas from './components/GridCanvas.jsx';
+import SnakeBand from './components/SnakeBand.jsx';
 import Hero from './components/Hero.jsx';
+import { About, Experience, Achievements, Education, Skills, Contact } from './components/Sections.jsx';
 import Projects from './components/Projects.jsx';
-import LangSwitch from './components/LangSwitch.jsx';
-import BottomNav from './components/BottomNav.jsx';
+import Dock from './components/Dock.jsx';
+
+function load(key, allowed, fallback) {
+  try {
+    const v = localStorage.getItem(key);
+    return allowed.includes(v) ? v : fallback;
+  } catch { return fallback; }
+}
+function save(key, value) {
+  try { localStorage.setItem(key, value); } catch { /* stockage indisponible */ }
+}
 
 export default function App() {
-  const [lang, setLang] = useState('en'); // anglais par défaut
-  const [page, setPage] = useState('home');
+  const [lang, setLang] = useState(() => load('lang', ['fr', 'en'], 'en'));
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.classList.contains('dark') ? 'dark' : 'light'
+  );
   const t = i18n[lang];
 
   useEffect(() => {
     document.documentElement.lang = lang;
+    save('lang', lang);
   }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+    save('theme', theme);
+  }, [theme]);
 
   return (
     <>
-      <GridCanvas />
-      <Hero t={t} active={page === 'home'} />
-      <Projects t={t} lang={lang} active={page === 'projects'} />
-      <LangSwitch lang={lang} onChange={setLang} />
-      <BottomNav t={t} lang={lang} page={page} onNavigate={setPage} />
+      <SnakeBand />
+      <main className="container">
+        <Hero t={t} lang={lang} />
+        <About t={t} lang={lang} />
+        <Experience t={t} lang={lang} />
+        <Achievements t={t} lang={lang} />
+        <Education t={t} lang={lang} />
+        <Skills t={t} />
+        <Projects t={t} lang={lang} />
+        <Contact t={t} />
+      </main>
+      <Dock t={t} lang={lang} onLang={setLang} theme={theme} onTheme={setTheme} />
     </>
   );
 }
