@@ -1,7 +1,6 @@
 <!DOCTYPE html>
-<!-- translate="no" : la traduction automatique du navigateur modifie le DOM et fait planter React
-     (page noire). Le site a déjà son propre bouton FR/EN. -->
-<html lang="en" translate="no">
+<!-- translate="no" : la traduction automatique de Chrome fait planter React (page noire). -->
+<html lang="en" translate="no" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,6 +11,13 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
+<script>
+  // Avant le rendu React, pour éviter un flash de la mauvaise couleur.
+  try { if (localStorage.getItem('theme') === 'light') document.documentElement.classList.remove('dark'); } catch (e) {}
+</script>
 </head>
 <body>
 <div id="root"></div>
