@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { projects } from '../data/projects.js';
+import BlurFade from './BlurFade.jsx';
 import ProjectCard from './ProjectCard.jsx';
+import { SearchIcon } from './Icons.jsx';
 
-export default function Projects({ t, lang, active }) {
+const D = 0.04;
+
+export default function Projects({ t, lang }) {
   const [query, setQuery] = useState('');
 
-  const q = query.toLowerCase();
+  const q = query.trim().toLowerCase();
   const filtered = projects.filter(p =>
     p.name[lang].toLowerCase().includes(q) ||
     p.tags.some(tg => tg.toLowerCase().includes(q)) ||
@@ -13,29 +17,38 @@ export default function Projects({ t, lang, active }) {
   );
 
   return (
-    <section className={`page${active ? ' active' : ''}`} id="projects">
-      <div className="section-header">
-        <h2>{t.projTitle}</h2>
-        <p>{t.projSub}</p>
-        <em>{t.projNote}</em>
+    <section id="projects" className="section">
+      <div className="section-center">
+        <BlurFade delay={D}>
+          <span className="section-pill">{t.projectsPill}</span>
+        </BlurFade>
+        <BlurFade delay={D * 2} as="h2" className="big-title">{t.projTitle}</BlurFade>
+        <BlurFade delay={D * 3} as="p" className="big-sub">{t.projSub}</BlurFade>
       </div>
 
-      <div className="search-bar">
-        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
-        <input
-          type="text"
-          id="search-input"
-          placeholder={t.searchPlaceholder}
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-        />
-      </div>
+      <BlurFade delay={D * 4}>
+        <label className="search">
+          <SearchIcon className="icon-sm" />
+          <input
+            type="search"
+            placeholder={t.searchPlaceholder}
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+          />
+        </label>
+      </BlurFade>
 
-      <div className="projects-grid">
-        {filtered.map(p => (
-          <ProjectCard key={p.link} project={p} lang={lang} viewMore={t.viewMore} />
-        ))}
-      </div>
+      {filtered.length === 0
+        ? <p className="empty">{t.noResults}</p>
+        : (
+          <div className="project-grid">
+            {filtered.map((p, i) => (
+              <BlurFade key={p.link} delay={D * 5 + (i % 2) * 0.05} className="project-cell">
+                <ProjectCard project={p} lang={lang} t={t} />
+              </BlurFade>
+            ))}
+          </div>
+        )}
     </section>
   );
 }
