@@ -19,6 +19,33 @@ export const about = {
 // La plus récente en premier.
 export const experience = [
   {
+    initials: 'OM',
+    company: 'Orange Money CI',
+    role: {
+      fr: 'Développeur logiciel · Stage',
+      en: 'Software Developer · Internship',
+    },
+    period: { fr: 'déc. 2026 – aujourd\'hui', en: 'Dec 2026 – Present' },
+    tasks: {
+      fr: [
+        'Développement d\'API REST avec Node.js, Express et MongoDB.',
+        'Gestion de l\'authentification avec JWT et des rôles utilisateurs.',
+        'Garantie de l\'idempotence des transactions : une même opération envoyée deux fois n\'est exécutée qu\'une seule fois.',
+        'Documentation des API avec Swagger.',
+        'Tests des API avec Postman.',
+        'Analyse des logs.',
+      ],
+      en: [
+        'Building REST APIs with Node.js, Express and MongoDB.',
+        'Handling authentication with JWT and user roles.',
+        'Ensuring transaction idempotency: the same operation sent twice is executed only once.',
+        'Documenting APIs with Swagger.',
+        'Testing APIs with Postman.',
+        'Analyzing logs.',
+      ],
+    },
+  },
+  {
     initials: 'AX',
     company: 'AethexAI Côte d\'Ivoire',
     role: {

@@ -2,7 +2,6 @@ export const i18n = {
   fr: {
     greeting: 'Salut, je suis Abdou',
     tagline: "Étudiant en Intelligence Artificielle à l'Institut CERCO, Data Scientist et développeur Full-Stack. Je construis des applications IA utiles pour l'Afrique.",
-    location: "Abidjan, Côte d'Ivoire · étudiant en IA",
     downloadCv: 'Télécharger mon CV',
     seeProjects: 'Voir mes projets',
     about: 'À propos',
@@ -28,7 +27,6 @@ export const i18n = {
   en: {
     greeting: "Hi, I'm Abdou",
     tagline: 'Artificial Intelligence student at Institut CERCO, Data Scientist and Full-Stack developer. I build AI applications that are useful for Africa.',
-    location: "Abidjan, Côte d'Ivoire · AI student",
     downloadCv: 'Download résumé',
     seeProjects: 'See my projects',
     about: 'About',

@@ -24,13 +24,6 @@ export default function Hero({ t, lang }) {
       <div className="hero-text">
         <BlurFade delay={D} as="h1" className="hero-title">{t.greeting}</BlurFade>
         <BlurFade delay={D} as="p" className="hero-tagline">{t.tagline}</BlurFade>
-        <BlurFade delay={D * 2}>
-          <span className="location-pill">
-            <span className="ping-dot" aria-hidden="true" />
-            {t.location}
-            <span className="eq" aria-hidden="true"><i /><i /><i /><i /></span>
-          </span>
-        </BlurFade>
         <BlurFade delay={D * 2.5} className="hero-actions">
           <a className="btn btn-primary" href={CV_LINKS[lang]} target="_blank" rel="noopener noreferrer">
             <DownloadIcon className="icon-sm nudge-down" /> {t.downloadCv}
