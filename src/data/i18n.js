@@ -12,7 +12,7 @@ export const i18n = {
     projectsPill: 'Projets',
     projTitle: 'Ce que je construis',
     projSub: "Des projets d'IA, de data science et de développement web. Certains liens peuvent encore être en cours de développement.",
-    searchPlaceholder: 'Rechercher un projet ou une technologie',
+    searchPlaceholder: 'Projet ou technologie…',
     noResults: 'Aucun projet ne correspond à cette recherche.',
     contactPill: 'Contact',
     contactTitle: 'Travaillons ensemble',

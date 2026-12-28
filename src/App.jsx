@@ -30,6 +30,8 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
+    // couleur de la barre du navigateur mobile
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#131313' : '#ffffff');
     save('theme', theme);
   }, [theme]);
 
